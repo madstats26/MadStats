@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Mad Stats">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mad Stats</title>
-<meta name="claude:search" content="Mad Stats is a Gaelic football video analysis and match stats app. Load a match video or run a live match clock, tag shots, kickouts, turnovers and frees, and get a dashboard with headlines, numbered shot maps, turnover cost, clips, playlists and PDF match and season reports. Green pitch-style design.">
+<meta name="claude:search" content="Mad Stats is a Gaelic football video analysis and match stats app. Load a match video or run a live match clock, tag shots, kickouts, turnovers and frees, and get a dashboard with headlines, numbered shot maps, turnover cost, clips, playlists, PDF match and season reports, and an animated tactics board. Green pitch-style design.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap">
 <style>
 :root{--bg:#e1eede;--panel:#fff;--ink:#16201a;--mute:#566a5b;--line:#c4d6c1;--accent:#1a7f45;--hd1:#0c3320;--hd2:#1d7d47;--gold:#ffd23f;--accent-ink:#fff;--warn:#c0392b;--stage:#0d140f;
@@ -355,6 +355,32 @@ body.live .vonly{display:none!important}body:not(.live) .lonly{display:none!impo
 #alignBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;margin-bottom:12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 30%,var(--panel));border:1px solid var(--gold)}
 #alignBar[hidden]{display:none}
 @media (max-width:600px){h1{font-size:26px}.brand span{display:none}}
+/* ---------- tactics board ---------- */
+.hmc{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:820px){.hmc{grid-template-columns:minmax(0,1fr)}}
+.hcard.tac{border-top-color:#38bdf8}
+html.tbopen,html.tbopen body{overflow:hidden}
+#tb{position:fixed;inset:0;z-index:62;display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr) 300px;background:var(--bg);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}#tb[hidden]{display:none}
+.tbh1{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:linear-gradient(135deg,#0c3320,#1d7d47);border-bottom:3px solid var(--gold)}
+.tbh1 b{flex:1;min-width:90px;color:#fff;font:700 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.tbt .sp{width:1px;height:26px;background:var(--line);margin:0 3px}
+#tbW{position:relative;min-height:0;min-width:0;background:#1b4d2c}#tbC{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#tbSel{position:absolute;left:10px;top:10px;display:flex;gap:6px;align-items:center;background:var(--panel);border-radius:10px;padding:6px 8px;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}#tbSel[hidden]{display:none}#tbSel input{width:64px}
+#tbWarn{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);max-width:calc(100% - 20px);background:#fff4cf;color:#4a3800;border-radius:8px;padding:5px 11px;font-size:13.5px;pointer-events:none}#tbWarn[hidden]{display:none}
+.tbf{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--panel);border-top:1px solid var(--line)}
+#tbSt{display:flex;gap:4px;flex-wrap:wrap}#tbSt button{min-width:40px;padding:6px 8px}#tbN{flex:1;min-width:170px}
+#tbP{grid-column:2;grid-row:2/-1;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:12px}
+#tbP h2:not(:first-child){margin-top:18px}#tbP .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tbP .g2 button{font-size:14px;padding:7px 8px}
+#tbP .chk{margin:3px 0;min-height:32px}#tbP select{width:100%}
+.tbpl{display:flex;gap:4px;align-items:center;margin-bottom:5px}.tbpl button:first-child{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tbpl button.x{color:var(--mute);padding:8px 11px}
+.tbg{border:1px solid var(--line);border-radius:8px;margin-bottom:6px;padding:0 6px}.tbg summary{cursor:pointer;font:600 15px 'Barlow Semi Condensed',Barlow,sans-serif;padding:9px 4px}.tbg button{display:block;width:100%;text-align:left;margin-bottom:5px;font-size:14px;padding:7px 10px}
+.tbwide{display:none}
+#tbk{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:66}#tbk[hidden]{display:none}#tbk .sheet{width:min(760px,100%);border-radius:16px;margin:16px;max-height:calc(100vh - 32px);overflow:auto}#tbkV video,#tbkV iframe{display:block;width:100%;aspect-ratio:16/9;max-height:62vh;border:0;border-radius:8px;background:#000;margin-bottom:8px}#tbkV a{display:block;text-align:center;padding:16px;margin-bottom:8px;border-radius:10px;background:var(--gold);color:#12331f;font:700 18px 'Barlow Semi Condensed',Barlow,sans-serif;text-decoration:none}
+#tb.pres{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}#tb.pres .tbh1,#tb.pres .tbt,#tb.pres #tbP,#tb.pres .ed{display:none!important}#tb.pres .tbf{background:#0c3320;border:0;justify-content:center}#tb.pres #tbN{display:none}#tb.pres .prs{display:inline-flex!important;align-items:center}
+.prs{display:none}#tbCap{display:none;flex:1 1 100%;text-align:center;color:#fff;font:600 20px/1.25 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}#tb.pres #tbCap:not(:empty){display:block}
+@media (max-width:900px){#tb{grid-template-columns:minmax(0,1fr)}.tbwide{display:inline-block}
+  #tbP{display:none;grid-column:1;grid-row:3/-1;z-index:3;border:0}#tb.menu #tbP{display:block}
+  .tbh1{padding:6px 8px;gap:5px}.tbh1 button{padding:6px 9px;font-size:14px}.tbh1 b{font-size:17px}.tbt{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px}.tbt>*{flex:none}.tbf{padding:6px 8px}}
 /* club passcode screen */
 html.gated body{overflow:hidden}
 #gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0c3320,#1d7d47)}
@@ -408,6 +434,7 @@ html.gated body{overflow:hidden}
   <div class="hmc">
     <button class="hcard" id="hmVid"><i>🎬</i><b>Review a match video</b><span>Load a recording, tag it frame by frame, make clips and reels, and build the match report.</span></button>
     <button class="hcard live" id="hmLive"><i>⏱️</i><b>Tag a live match</b><span>No video. Run the match clock and tag events as they happen from the sideline. Add the video later if you have it.</span></button>
+    <button class="hcard tac" id="hmTac"><i>📋</i><b>Tactics board</b><span>Set up kickouts, presses and set plays, draw the runs and passes, then watch them move. Save them as an image or video for the players.</span></button>
   </div>
   <div id="bkHome" hidden><span id="bkHomeT" style="flex:1;min-width:200px"></span><button id="bkNow" class="big">Back up everything</button></div>
   <h2 style="margin-bottom:4px">Your matches</h2>
@@ -614,6 +641,27 @@ html.gated body{overflow:hidden}
   <p class="hint" style="margin:0 0 8px">Set the number each player wore in this match. Leave it blank if they didn’t play.</p>
   <div id="tsL"></div><p class="hint" id="tsM" style="margin:8px 0;color:var(--warn)"></p>
   <div class="row" style="margin:0;justify-content:flex-end;flex-wrap:wrap"><button id="tsPh">📷 Read from photo</button><button id="tsU">Use usual numbers</button><button id="tsX">Cancel</button><button id="tsOk" class="on">Save team sheet</button></div></div></div>
+<section id="tb" hidden aria-label="Tactics board">
+  <div class="tbh1"><button id="tbBack">← Home</button><b id="tbNm">New play</b><button id="tbSave" class="big" style="padding:7px 14px;font-size:15px">Save play</button><button id="tbClip">Add clip</button><button id="tbPres">Present</button><button id="tbImg">Image</button><button id="tbVid">Video</button><button id="tbMenu" class="tbwide">Plays</button></div>
+  <div class="tbt" id="tbTools"><button data-tb="move" class="on">Move</button><button data-tb="run">Run</button><button data-tb="pass">Pass</button><button data-tb="zone">Zone</button><button data-tb="text">Label</button><button data-tb="erase">Erase</button><i class="sp"></i><span id="tbSw" style="display:flex;gap:6px"></span><i class="sp"></i><button id="tbUndo">Undo</button><button id="tbRedo">Redo</button><button id="tbClr">Clear drawings</button><i class="sp"></i><select id="tbView" aria-label="Part of the pitch"><option value="full">Full pitch</option><option value="own">Our half</option><option value="opp">Their half</option></select><button id="tbRot">Rotate</button><button id="tbFlip" title="Do the same play on the other wing">Flip wing</button></div>
+  <div id="tbW"><canvas id="tbC" aria-label="Pitch with players you can drag"></canvas>
+    <div id="tbSel" hidden><span id="tbSelT"></span><input id="tbNo" type="number" min="1" max="99" aria-label="Player number"><button id="tbDel">Take off</button></div><div id="tbWarn" hidden></div></div>
+  <div class="tbf"><p id="tbCap"></p><button id="tbPrev" class="prs" aria-label="Previous step">◀</button><button id="tbPlay" class="on">▶ Play</button><button id="tbNext" class="prs" aria-label="Next step">▶|</button><select id="tbSp" aria-label="Playing speed" title="Playing speed"><option value="0.25">Very slow</option><option value="0.5">Slow</option><option value="1">Normal</option><option value="1.75">Fast</option></select><div id="tbSt"></div><button id="tbAdd" class="ed">+ Next step</button><button id="tbRem" class="ed">Delete step</button><input id="tbN" type="text" maxlength="110" placeholder="What happens in this step?" aria-label="Note for this step"><button id="tbExit" class="prs">Exit</button></div>
+  <aside id="tbP"><h2>Saved plays</h2><div id="tbList"></div>
+    <h2>Ready-made plays</h2><p class="hint" style="margin:0 0 6px">Tap one to watch it, change what you like, then Save play to keep your own version.</p><div id="tbRd"></div>
+    <h2>Start from a set-up</h2><div class="g2" id="tbTpl"></div>
+    <h2>Show</h2><label class="chk"><input type="checkbox" id="tbSu"> <span id="tbSuT">Our team</span></label><label class="chk"><input type="checkbox" id="tbSo"> Opposition</label><label class="chk"><input type="checkbox" id="tbSb"> Ball</label><label class="chk"><input type="checkbox" id="tbSn"> Player names</label>
+    <div class="g2" style="margin-top:6px"><button id="tbAu">Add our player</button><button id="tbAo">Add opponent</button></div>
+    <h2>Team</h2><div class="row"><input type="color" id="tbCu" class="tc" aria-label="Our colour"><input type="color" id="tbCo" class="tc" aria-label="Opposition colour"><span class="hint" style="margin:0">Our colour, their colour</span></div>
+    <label class="hint" style="display:block;margin:0">Names from this squad<select id="tbSq"></select></label>
+    <h2>How it works</h2><p class="hint" style="margin:0">Drag players to move them. The ball stays with whoever has it: drag it to another player to give it to them. For a run, drag from a player along the path. For a pass, drag from the ball to a player or a space, and the closest player picks it up. Drag it to the goal for a shot. Flip wing does the same play on the other side, and Add clip keeps a real example with it. Then tap Play to see it move, and pick Slow to slow the runs and passes down. Next step carries everyone to the end of their runs, so you can build a move in stages. Tap a player to change the number or take them off.</p></aside>
+</section>
+<div id="tbk" hidden><div class="sheet" role="dialog" aria-labelledby="tbkH"><h2 id="tbkH" style="margin-bottom:6px">Match clip</h2><div id="tbkV"></div>
+  <p class="hint" id="tbkS" style="margin:0 0 10px"></p>
+  <div id="tbkE"><label class="hint" for="tbkU" style="display:block;margin:0 0 3px">Link to a video, e.g. YouTube. Copy the link at the right moment and it starts there.</label><div class="row"><input id="tbkU" type="text" inputmode="url" maxlength="500" placeholder="https://" style="flex:1;min-width:0"><button id="tbkL" class="on">Use link</button></div>
+  <div class="row" style="margin:0 0 10px;flex-wrap:wrap"><button id="tbkF">Choose a video file</button><span class="hint" style="margin:0;flex:1;min-width:150px">Clips you export from Mad Stats work well. The file stays on this device.</span></div></div>
+  <div class="row" style="margin:0;justify-content:flex-end;flex-wrap:wrap"><button id="tbkC" hidden>Change clip</button><button id="tbkD" hidden>Remove clip</button><button id="tbkX">Close</button></div></div></div>
+<input type="file" id="tbkI" accept="video/*" hidden>
 <div id="cf" hidden><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><p id="cfT" style="white-space:pre-line;margin:0 0 16px;font-size:16px;line-height:1.45"></p><input id="cfIn" type="text" maxlength="40" hidden style="width:100%;margin:-6px 0 14px"><div class="row" style="margin:0;justify-content:flex-end;flex-wrap:wrap"><button id="cfX">Cancel</button><button id="cfOk" class="on">OK</button></div></div></div>
 <div id="fo" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="foT"><h2 id="foT" style="margin-bottom:6px">Report ready</h2><p class="hint" id="foN" style="margin:0 0 14px"></p><div class="row" style="flex-wrap:wrap;margin:0"><button id="foD" class="big" style="flex:1">Download</button><button id="foS" style="flex:1">Share</button><button id="foX" style="flex:1">Close</button></div></div></div>
 <div id="pp" hidden><div class="sheet" role="dialog" aria-label="Pitch spot"><h2 id="ppT" style="margin-bottom:4px"></h2><p class="hint" id="ppH" style="margin:0 0 8px"></p><canvas id="ppc"></canvas><div class="row" style="margin:10px 0 0"><button id="ppX" style="flex:1">Skip</button></div></div></div>
@@ -2217,6 +2265,8 @@ $('#bkf').onchange=async function(){var f=this.files[0];this.value='';if(!f)retu
     try{if(keyKind(k)){var inc=JSON.parse(v);if(!Array.isArray(inc))return;if(cur==null){localStorage.setItem(k,v);added++;ev+=inc.length;return}
         var have=JSON.parse(cur)||[],ids={},n0=have.length;have.forEach(function(t){ids[t.id]=1});inc.forEach(function(t){if(t&&!ids[t.id])have.push(t)});have.sort(function(a,b){return a.t-b.t});
         if(have.length>n0){localStorage.setItem(k,JSON.stringify(have));merged++;ev+=have.length-n0}return}
+      if(k==='mt:plays'){var tp=tbPlays(),tid={};tp.forEach(function(x){tid[x.id]=1});(JSON.parse(v)||[]).map(tbClean).forEach(function(x){if(x&&x.id&&!tid[x.id])tp.push(x)});localStorage.setItem(k,JSON.stringify(tp));return}
+      if(k==='mt:rdclips'){localStorage.setItem(k,JSON.stringify(Object.assign({},JSON.parse(v)||{},lget(k,{})||{})));return}
       if(k==='mt:folders'){var F=folders(),inF=JSON.parse(v)||[],fid={};F.forEach(function(x){fid[x.id]=1});inF.forEach(function(x){if(x&&x.id&&!fid[x.id])F.push(x)});localStorage.setItem(k,JSON.stringify(F));return}
       if(cur==null)localStorage.setItem(k,v)}catch(e){}});
   renderHome();libMsg('Restored the backup from '+(o.created?shortDate(isoDate(new Date(o.created))):'file')+': '+added+' match'+(added===1?'':'es')+' added'+(merged?', '+merged+' updated':'')+', '+ev+' events brought back. Nothing on this device was overwritten.')};
@@ -2900,7 +2950,341 @@ $('#wlSample').onclick=openSample;$('#wlOk').onclick=function(){lset('mt:welcome
 $('#hmHelp').onclick=function(){$('#welcome').hidden=false;$('#hmHelp').hidden=true;window.scrollTo(0,0)};
 var renderHome1=renderHome;renderHome=function(){renderHome1();try{renderWelcome()}catch(e){}};
 loadNames();renderAll();renderHome();setTab('tag');stInfo();
-var APPV='2026-12-24-1';try{$('#appVer').textContent=APPV}catch(e){}
+/* ---------- tactics board ----------
+   positions are in metres on a 145 x 88 pitch with our team attacking towards x=145.
+   play: {id,name,sel,steps:[{p:{u1:[x,y],o1:[x,y],b:[x,y]},d:[drawings],n:note}],no:{u1:number}} */
+var TB={play:null,i:0,tool:'move',col:'#ffd23f',view:'full',rot:null,undo:[],redo:[],sel:null,drag:null,cur:null,anim:null,rec:false},TBC=['#ffd23f','#ffffff','#ff5a5a','#5ad1ff'];
+var tbPref=Object.assign({us:true,opp:true,ball:true,names:true,cu:'',co:'',sq:''},lget('mt:boardpref',{})||{});
+var tbEl=$('#tb'),tbc=$('#tbC'),tbx=tbc.getContext('2d'),tbM=null,TBF=null;
+function tbMir(P){return P.map(function(q){return[145-q[0],88-q[1]]})}
+var TBSTD=[[5,44],[26,71],[24,44],[26,17],[46,74],[44,44],[46,14],[69,56],[69,30],[93,74],[95,44],[93,14],[113,72],[115,44],[113,16]],
+  TBKU=[[17.4,42.3],[43,66],[48,44],[43,22],[56,78],[61,51],[56,10],[72,31],[72,58],[88,76],[86,44],[88,12],[116,68],[121,44],[116,20]],
+  TBKO=[[140,44],[122,16],[127,44],[122,72],[94,16],[92,44],[94,72],[79,54],[79,27],[62,17],[67,45],[62,71],[49,18],[54,40],[49,70]],
+  TBAU=[[34,44],[45,64],[50,44],[45,24],[96,80],[92,44],[96,8],[98,62],[98,26],[114,80],[105,44],[114,8],[126,66],[126,50],[126,22]],
+  TBAO=[[142,44],[132,19],[132,42],[132,69],[119,25],[118,40],[119,63],[107,33],[106,55],[106,16],[111,49],[106,71],[52,26],[57,44],[52,62]];
+var TBT=[['Standard 15 v 15',TBSTD,tbMir(TBSTD),[72.5,44]],['Our kickout',TBKU,TBKO,[20,44]],['Their kickout',tbMir(TBKO),tbMir(TBKU),[125,44]],['Attack a set defence',TBAU,TBAO,[94.5,41]],['Defend a set attack',tbMir(TBAO),tbMir(TBAU),[50.5,47]],['Empty pitch',[],[],[72.5,44]]];
+function tbNew(t){var p={},no={};t[1].forEach(function(q,i){p['u'+(i+1)]=q.slice();no['u'+(i+1)]=i+1});t[2].forEach(function(q,i){p['o'+(i+1)]=q.slice();no['o'+(i+1)]=i+1});p.b=t[3].slice();var s={p:p,d:[],n:''};tbHold(s);return{id:null,name:'',steps:[s],no:no}}
+/* the ball always belongs to a player: s.h is who has it, the closest one unless a pass says otherwise, and the ball sits beside them */
+function tbOff(k,q){return k[0]==='u'?[q[0]+2.6,q[1]+1.7]:[q[0]-2.6,q[1]-1.7]}
+function tbClosest(P,q){var sh=Object.keys(P).filter(function(k){return k!=='b'}),v=sh.filter(tbShown),b=null,bd=1e9;(v.length?v:sh).forEach(function(k){var d=tbD(P[k],q);if(d<bd){bd=d;b=k}});return b}
+/* 'g' means it has been kicked at the goal */
+function tbGoal(q){return(q[0]>143||q[0]<2)&&Math.abs(q[1]-44)<5}
+function tbHold(s,h){if(h)s.h=h;if(s.h==='g')return s;if(!s.h||!s.p[s.h])s.h=tbClosest(s.p,s.p.b);if(s.h)s.p.b=tbOff(s.h,s.p[s.h]);else delete s.h;var f=s.d.filter(function(d){return d.k==='pass'})[0];if(f&&f.who==='b')f.a=s.p.b.slice();return s}
+function tbPt(q){return Array.isArray(q)&&isFinite(q[0])&&isFinite(q[1])}
+/* only keep plays that are whole: they can come from a backup file */
+function tbClean(P){if(!P||!Array.isArray(P.steps))return null;var S=P.steps.filter(function(s){return s&&s.p&&typeof s.p==='object'}).map(function(s){var p={};Object.keys(s.p).forEach(function(k){if(/^(b|[uo]\d+)$/.test(k)&&tbPt(s.p[k]))p[k]=[+s.p[k][0],+s.p[k][1]]});if(!p.b)p.b=[72.5,44];
+    return{h:typeof s.h==='string'&&(s.h==='g'||s.h!=='b'&&p[s.h])?s.h:undefined,p:p,n:String(s.n||'').slice(0,110),d:(Array.isArray(s.d)?s.d:[]).filter(function(d){return d&&(d.k==='run'?Array.isArray(d.pts)&&d.pts.length>1&&d.pts.every(tbPt):(d.k==='text'?tbPt(d.a):(d.k==='pass'||d.k==='zone')&&tbPt(d.a)&&tbPt(d.b)))}).map(function(d){return Object.assign({},d,{c:hexOk(d.c)?d.c:'#ffd23f'})})}});
+  if(!S.length)return null;S.forEach(function(q){tbHold(q)});return{rd:P.rd?1:undefined,rk:typeof P.rk==='string'&&!P.id?P.rk:undefined,clip:tbClipOk(P.clip),id:P.id||null,name:String(P.name||'').replace(/[<>&"]/g,'').slice(0,44),steps:S,no:P.no&&typeof P.no==='object'?P.no:{}}}
+function tbPlays(){var L=lget('mt:plays',[]);return(Array.isArray(L)?L:[]).map(tbClean).filter(function(p){return p&&p.id})}
+function tbStep(){return TB.play.steps[TB.i]}
+/* saved plays save as you go; an unsaved one is kept as a draft */
+function tbKeep(){var P=TB.play,ok=true;try{if(P.id){var L=tbPlays(),k=-1;L.forEach(function(q,i){if(q.id===P.id)k=i});if(k<0)L.push(P);else L[k]=P;localStorage.setItem('mt:plays',JSON.stringify(L))}localStorage.setItem('mt:board',JSON.stringify(P))}catch(e){ok=false;$('#sfail').hidden=false}return ok}
+function tbMark(){TB.undo.push(JSON.stringify(TB.play));delete TB.play.rd;if(TB.undo.length>60)TB.undo.shift();TB.redo=[]}
+function tbDone(){TB.play.steps.forEach(function(q){tbHold(q)});tbKeep();tbUI()}
+function tbSwap(a,b){if(!a.length)return;tbStop();b.push(JSON.stringify(TB.play));var id=TB.play.id,nm=TB.play.name,cl=TB.play.clip,o=JSON.parse(a.pop()),fl=function(P){return/ \(flipped\)$/.test(P.name||'')},was=fl(TB.play),now=fl(o);TB.play=o;o.id=id;if(cl)o.clip=cl;else delete o.clip;if(was===now)o.name=nm;if(id){delete o.rd;delete o.rk}TB.i=Math.min(TB.i,TB.play.steps.length-1);TB.sel=null;tbDone()}
+function tbTeam(k){return k==='b'?'b':k[0]==='u'?'us':'opp'}
+function tbShown(k){return k==='b'?tbPref.ball:tbTeam(k)==='us'?tbPref.us:tbPref.opp}
+function tbD(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function tbNear(q,P,max,noBall){var b=null,bd=max;Object.keys(P).forEach(function(k){if(!tbShown(k)||k==='b'&&noBall)return;var d=tbD(P[k],q)-(k==='b'?1.2:0);if(d<bd){bd=d;b=k}});return b}
+/* where everyone ends up once the runs and passes drawn on a step have happened, and who has the ball then */
+function tbEndH(s,P){var ps=s.d.filter(function(d){return d.k==='pass'}),l=ps[ps.length-1],r=s.d.filter(function(d){return d.k==='run'&&d.who==='b'})[0];return l?(l.to&&P[l.to]?l.to:tbGoal(l.b)?'g':tbClosest(P,l.b)):r?tbClosest(P,r.pts[r.pts.length-1]):s.h}
+function tbAfter(s){var P=clone(s.p),h;s.d.forEach(function(d){if(d.k==='run'&&d.who&&d.who!=='b'&&P[d.who])P[d.who]=d.pts[d.pts.length-1].slice()});h=tbEndH(s,P);if(h==='g')P.b=s.h==='g'&&!s.d.some(function(d){return d.k==='pass'})?s.p.b.slice():s.d.filter(function(d){return d.k==='pass'}).pop().b.slice();else if(h&&P[h])P.b=tbOff(h,P[h]);return P}
+function tbAlong(L,f){var T=0,S=[],i;for(i=1;i<L.length;i++){S.push(tbD(L[i-1],L[i]));T+=S[i-1]}var g=T*f;for(i=0;i<S.length;i++){if(g<=S[i]||i===S.length-1){var r=S[i]?Math.min(1,g/S[i]):1;return[L[i][0]+(L[i+1][0]-L[i][0])*r,L[i][1]+(L[i+1][1]-L[i][1])*r]}g-=S[i]}return L[0]}
+/* positions part of the way (f, 0 to 1) from a step to what follows it */
+function tbBetween(s,N,f){var P={},e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;Object.keys(s.p).forEach(function(k){if(k==='b')return;var to=N[k]||s.p[k],r=s.d.filter(function(d){return d.k==='run'&&d.who===k})[0],L=r?r.pts.slice():[s.p[k]];if(tbD(L[L.length-1],to)>.5||L.length<2)L.push(to);P[k]=tbAlong(L,e)});
+  var ps=s.d.filter(function(d){return d.k==='pass'}),c=s.h,nb=N.b||s.p.b,br=s.d.filter(function(d){return d.k==='run'&&d.who==='b'})[0];
+  if(ps.length){var Q=[s.p.b];ps.forEach(function(d){Q.push(d.a,d.b)});Q.push(nb);P.b=tbAlong(Q,e)}else if(br)P.b=tbAlong(br.pts.concat([nb]),e);
+  else if(c&&N[c]&&tbD(tbOff(c,N[c]),nb)<.1)P.b=tbOff(c,P[c]);
+  else P.b=tbAlong([s.p.b,nb],e);return P}
+function tbMoves(s){return s.d.some(function(d){return(d.k==='run'&&d.who)||d.k==='pass'})}
+/* timeline of the whole play: each step is shown, then its moves happen */
+function tbLine(from){var L=[],t=0,S=TB.play.steps;for(var i=from||0;i<S.length;i++){var s=S[i],nx=S[i+1],go=nx||tbMoves(s),h=s.d.length||s.n?1500:700;L.push({i:i,t:t,h:h,m:go?2200:0,N:nx?nx.p:go?tbAfter(s):null});t+=h+(go?2200:0)}return{L:L,T:t+900}}
+function tbAt(X,t){var q=X.L[0];X.L.forEach(function(l){if(l.t<=t)q=l});var s=TB.play.steps[q.i],f=q.m?Math.max(0,Math.min(1,(t-q.t-q.h)/q.m)):0;return{i:q.i,P:f&&q.N?tbBetween(s,q.N,f):s.p,D:s.d,a:f<.7?1:Math.max(0,1-(f-.7)/.3),n:s.n}}
+/* playing speed: slows the runs and passes; the pause at the start of each step stays the same */
+function tbSpd(){var v=+tbPref.sp;return[.25,.5,1,1.75].indexOf(v)>-1?v:1}
+function tbTick(X,t,dt){var q=X.L[0];X.L.forEach(function(l){if(l.t<=t)q=l});var ms=q.t+q.h;return t+dt*(q.m&&t+.001>=ms&&t<ms+q.m?tbSpd():1)}
+function tbLen(X){return X.L.reduce(function(a,l){return a+l.h+l.m/tbSpd()},900)}
+$('#tbSp').value=String(tbSpd());$('#tbSp').onchange=function(){tbPref.sp=+this.value;lset('mt:boardpref',tbPref);this.blur()};
+/* ---- drawing the board ---- */
+function tbField(){if(TBF)return TBF;TBF=document.createElement('canvas');TBF.width=2320;TBF.height=1408;var c=TBF.getContext('2d');field(c,2320,1408,4);c.save();c.strokeStyle='#fff';c.lineWidth=7;[[0,-1],[2320,1]].forEach(function(g){c.beginPath();c.moveTo(g[0]-g[1]*4,704-52);c.lineTo(g[0]-g[1]*4,704+52);c.stroke()});c.restore();return TBF}
+function tbMap(W,H,view,port){var x0=view==='opp'?64:0,x1=view==='own'?81:145,m=3.2,len=x1-x0,k=port?Math.min(W/(88+2*m),H/(len+2*m)):Math.min(W/(len+2*m),H/(88+2*m)),w=(port?88:len)*k,h=(port?len:88)*k,ox=(W-w)/2,oy=(H-h)/2;
+  return{k:k,x0:x0,x1:x1,ox:ox,oy:oy,w:w,h:h,port:port,to:port?function(q){return[ox+q[1]*k,oy+(x1-q[0])*k]}:function(q){return[ox+(q[0]-x0)*k,oy+q[1]*k]},
+    from:port?function(a,b){return[x1-(b-oy)/k,(a-ox)/k]}:function(a,b){return[x0+(a-ox)/k,(b-oy)/k]}}}
+function tbNames(){var f=folderById(tbPref.sq),m={};if(f&&Array.isArray(f.squad))f.squad.forEach(function(p){if(p.num)m[p.num]=p.name});return m}
+function tbCols(){var l=null;try{l=localStorage.getItem('mt:lastcol')}catch(e){}return{us:hexOk(tbPref.cu)?tbPref.cu:hexOk(l)?l:TDEF.us,opp:hexOk(tbPref.co)?tbPref.co:'#1e5bc6'}}
+function tbR(M,dp){return Math.max(2.25*M.k,Math.min(12*dp,3.1*M.k))}
+function tbArrow(c,L,A,col){var a=L[L.length-2],b=L[L.length-1],i=L.length-2;while(i>0&&Math.hypot(b[0]-a[0],b[1]-a[1])<A)a=L[--i];var an=Math.atan2(b[1]-a[1],b[0]-a[0]);c.setLineDash([]);c.fillStyle=col;c.beginPath();c.moveTo(b[0]+Math.cos(an)*A*.35,b[1]+Math.sin(an)*A*.35);c.lineTo(b[0]-A*Math.cos(an-.5),b[1]-A*Math.sin(an-.5));c.lineTo(b[0]-A*Math.cos(an+.5),b[1]-A*Math.sin(an+.5));c.closePath();c.fill()}
+function tbPath(c,L){c.beginPath();c.moveTo(L[0][0],L[0][1]);for(var i=1;i<L.length-1;i++)c.quadraticCurveTo(L[i][0],L[i][1],(L[i][0]+L[i+1][0])/2,(L[i][1]+L[i+1][1])/2);c.lineTo(L[L.length-1][0],L[L.length-1][1])}
+function tbRender(c,X,Y,W,H,o){var M=tbMap(W,H,o.view,o.port),dp=o.dp||1,R=tbR(M,dp),ft='"Barlow Semi Condensed",Barlow,Arial,sans-serif';c.save();c.translate(X,Y);c.beginPath();c.rect(0,0,W,H);c.clip();c.fillStyle='#1b4d2c';c.fillRect(0,0,W,H);
+  var F=tbField(),s=16;c.save();if(M.port){c.translate(M.ox,M.oy+M.h);c.rotate(-Math.PI/2);c.drawImage(F,M.x0*s,0,(M.x1-M.x0)*s,1408,0,0,M.h,M.w)}else c.drawImage(F,M.x0*s,0,(M.x1-M.x0)*s,1408,M.ox,M.oy,M.w,M.h);c.restore();
+  var D=o.D||[],lw=Math.max(2.4*dp,.55*M.k);c.lineCap='round';c.lineJoin='round';c.globalAlpha=o.a==null?1:o.a;
+  D.forEach(function(d){if(d.k!=='zone')return;var a=M.to(d.a),b=M.to(d.b),x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),h=Math.abs(a[1]-b[1]),r=Math.min(w,h,2.5*M.k)*.5;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.save();c.globalAlpha*=.28;c.fillStyle=d.c;c.fill();c.restore();c.setLineDash([]);c.lineWidth=lw*.7;c.strokeStyle=d.c;c.stroke()});
+  D.forEach(function(d){if(d.k!=='run'&&d.k!=='pass')return;var L=(d.k==='run'?d.pts:[d.a,d.b]).map(M.to),A=lw*3.6;[['rgba(0,0,0,.45)',lw*1.75],[d.c,lw]].forEach(function(z){c.strokeStyle=z[0];c.lineWidth=z[1];c.setLineDash(d.k==='pass'?[lw*2.6,lw*2.4]:[]);tbPath(c,L);c.stroke()});tbArrow(c,L,A,d.c)});
+  c.globalAlpha=1;c.setLineDash([]);
+  var P=o.P,C=o.cols,N=o.names||{},K=Object.keys(P).filter(function(k){return tbShown(k)&&P[k][0]>=M.x0-2&&P[k][0]<=M.x1+2}).sort(function(a,b){return(a==='b')-(b==='b')||(a===o.sel)-(b===o.sel)});
+  K.forEach(function(k){var q=M.to(P[k]);if(k==='b'){var r=R*.56;c.beginPath();c.arc(q[0],q[1],r,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=Math.max(1.5*dp,r*.2);c.strokeStyle='#111';c.stroke();c.lineWidth=r*.13;c.beginPath();c.arc(q[0],q[1]-r*1.1,r*.95,.75,Math.PI-.75);c.moveTo(q[0]+r*.7,q[1]+r*.45);c.arc(q[0],q[1]+r*1.1,r*.95,-.75,-(Math.PI-.75),true);c.stroke();if(o.sel==='b'){c.beginPath();c.arc(q[0],q[1],r*1.5,0,7);c.lineWidth=2.5*dp;c.strokeStyle='#ffd23f';c.stroke()}return}
+    var tm=tbTeam(k),n=o.no[k]||'',gk=+n===1,col=C[tm],bg=gk?(lum(col)>150?'#17211b':'#ffffff'):col,ink=lum(bg)>150?'#111':'#fff';
+    c.beginPath();c.arc(q[0],q[1]+R*.12,R*1.02,0,7);c.fillStyle='rgba(0,0,0,.35)';c.fill();c.beginPath();c.arc(q[0],q[1],R,0,7);c.fillStyle=bg;c.fill();c.lineWidth=R*.17;c.strokeStyle=gk?col:lum(col)>150?'#17211b':'#ffffff';c.stroke();
+    if(o.sel===k){c.beginPath();c.arc(q[0],q[1],R*1.38,0,7);c.lineWidth=3*dp;c.strokeStyle='#ffd23f';c.stroke()}
+    c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';c.font='700 '+Math.round(R*1.12)+'px '+ft;c.fillText(String(n),q[0],q[1]+R*.06);
+    var nm=tbPref.names&&tm==='us'&&N[n];if(nm){nm=nm.trim().split(/\s+/).slice(-1)[0];c.font='600 '+Math.round(Math.max(R*.8,10*dp))+'px '+ft;c.lineWidth=R*.28;c.strokeStyle='rgba(0,0,0,.75)';c.strokeText(nm,q[0],q[1]+R*1.62);c.fillStyle='#fff';c.fillText(nm,q[0],q[1]+R*1.62)}});
+  c.globalAlpha=o.a==null?1:o.a;D.forEach(function(d){if(d.k!=='text')return;var q=M.to(d.a),z=Math.max(14*dp,2.7*M.k);c.font='700 '+Math.round(z)+'px '+ft;c.textAlign='center';c.textBaseline='middle';var w=c.measureText(d.t).width+z*.8;c.fillStyle='rgba(8,30,16,.82)';c.fillRect(q[0]-w/2,q[1]-z*.72,w,z*1.44);c.fillStyle=d.c;c.fillText(String(d.t),q[0],q[1]+z*.05)});
+  c.restore();return M}
+function tbPort(){var r=$('#tbW').getBoundingClientRect(),w=TB.view==='full'?145:81;if(TB.rot!=null)return TB.rot;return Math.min(r.width/88,r.height/w)>Math.min(r.width/w,r.height/88)}
+function tbDraw(){if(tbEl.hidden||!TB.play)return;var r=$('#tbW').getBoundingClientRect(),dp=window.devicePixelRatio||1,W=Math.round(r.width*dp),H=Math.round(r.height*dp);if(!W||!H)return;if(tbc.width!==W||tbc.height!==H){tbc.width=W;tbc.height=H}
+  var s=tbStep(),f=TB.anim&&TB.anim.f,D=f?f.D:TB.cur?s.d.concat([TB.cur]):s.d;tbM=tbRender(tbx,0,0,W,H,{view:TB.view,port:tbPort(),dp:dp,P:f?f.P:s.p,D:D,a:f?f.a:1,cols:tbCols(),names:tbNames(),no:TB.play.no,sel:f||tbEl.classList.contains('pres')?null:TB.hot||TB.sel});tbM.dp=dp}
+/* the 3-up rule, checked for full teams of 15 */
+function tbRule(){var s=tbStep().p,out=[];[['us','u',1,'Your team'],['opp','o',-1,'The opposition']].forEach(function(t){if(!tbPref[t[0]])return;var K=Object.keys(s).filter(function(k){return k[0]===t[1]});if(K.length!==15)return;var up=K.filter(function(k){return TB.play.no[k]!==1&&(t[2]>0?s[k][0]>72.5:s[k][0]<72.5)}).length,own=K.filter(function(k){return t[2]>0?s[k][0]<=72.5:s[k][0]>=72.5}).length;
+    if(up<3)out.push(t[3]+' '+(up?'only has '+up:'has no')+' outfield player'+(up===1?'':'s')+' in the other half (3 needed)');if(own<4)out.push(t[3]+' only has '+own+' back in its own half (4 needed, counting the goalkeeper)')});return out.join('. ')}
+function tbUI(){var P=TB.play,s=tbStep(),pr=tbEl.classList.contains('pres');$('#tbNm').textContent=P.name||'New play';$('#tbSave').textContent=P.id?'Saved ✓':'Save play';$('#tbClip').textContent=P.clip?'▶ Watch clip':'Add clip';$('#tbUndo').disabled=!TB.undo.length;$('#tbRedo').disabled=!TB.redo.length;
+  var b=$('#tbSt');b.innerHTML='';if(P.steps.length>1||pr)P.steps.forEach(function(q,i){var x=document.createElement('button');x.textContent=i+1;x.setAttribute('aria-label','Step '+(i+1));if(i===TB.i)x.className='on';x.onclick=function(){tbGo(i)};b.appendChild(x)});
+  $('#tbRem').hidden=P.steps.length<2;if(document.activeElement!==$('#tbN'))$('#tbN').value=s.n;$('#tbCap').textContent=s.n;
+  var k=TB.sel,sb=$('#tbSel');sb.hidden=!k||k==='b'||!s.p[k]||!!TB.anim||pr;if(!sb.hidden){$('#tbSelT').textContent=tbTeam(k)==='us'?'Our no.':'Opponent no.';if(document.activeElement!==$('#tbNo'))$('#tbNo').value=P.no[k]||''}
+  var w=TB.anim||pr?'':tbRule();$('#tbWarn').hidden=!w;$('#tbWarn').textContent=w;tbDraw()}
+function tbPanel(){var L=tbPlays(),b=$('#tbList');b.innerHTML='';if(!L.length)b.innerHTML='<p class="hint" style="margin:0">None yet. Set one up and tap Save play.</p>';
+  L.slice().reverse().forEach(function(p){var d=document.createElement('div');d.className='tbpl';var o=document.createElement('button');o.textContent=p.name||'Play';if(TB.play&&p.id===TB.play.id)o.className='on';o.onclick=function(){tbOpenPlay(p)};
+    var c=document.createElement('button');c.className='x';c.textContent='Copy';c.onclick=function(){var q=clone(p);q.id='t'+Date.now();q.name=(p.name+' copy').slice(0,40);var A=tbPlays();A.push(q);lset('mt:plays',A);tbOpenPlay(q,1)};
+    var x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','Delete '+p.name);x.onclick=async function(){if(!(await ask2('Delete the play “'+p.name+'”?','Delete play','Cancel',true)))return;lset('mt:plays',tbPlays().filter(function(q){return q.id!==p.id}));if(TB.play.id===p.id){TB.play.id=null;tbKeep()}tbUI();tbPanel()};
+    d.appendChild(o);d.appendChild(c);d.appendChild(x);b.appendChild(d)});
+  $('#tbSu').checked=tbPref.us;$('#tbSo').checked=tbPref.opp;$('#tbSb').checked=tbPref.ball;$('#tbSn').checked=tbPref.names;var C=tbCols();$('#tbCu').value=C.us;$('#tbCo').value=C.opp;
+  var q=$('#tbSq');q.innerHTML='';q.appendChild(new Option('No names',''));folders().forEach(function(f){if(Array.isArray(f.squad)&&f.squad.length)q.appendChild(new Option(f.name,f.id))});q.value=tbPref.sq;if(q.selectedIndex<0)q.value=''}
+function tbSetPlay(P,nokeep){tbStop();TB.play=P;TB.i=0;TB.undo=[];TB.redo=[];TB.sel=null;TB.cur=null;if(!nokeep)tbKeep();tbEl.classList.remove('menu');$('#tbMenu').textContent='Plays';tbUI();tbPanel()}
+/* an unsaved play with work in it is only replaced if the user says so */
+async function tbSafe(){var P=TB.play;if(!P||P.id||P.rd||(P.steps.length<2&&!P.steps[0].d.length&&!TB.undo.length))return true;return ask2('This play isn’t saved. Replace it?','Replace it','Keep it',true)}
+async function tbOpenPlay(p,force){if(!force&&!(await tbSafe()))return;tbSetPlay(clone(p))}
+function tbGo(i){tbStop();TB.i=Math.max(0,Math.min(TB.play.steps.length-1,i));TB.sel=null;tbUI()}
+function tbStop(){var a=TB.anim;if(!a)return;cancelAnimationFrame(a.raf);TB.anim=null;$('#tbPlay').textContent='▶ Play'}
+function tbPlay(){if(TB.rec)return;if(TB.anim){tbStop();tbUI();return}if(TB.play.steps.length<2&&!tbMoves(tbStep())){toast('Draw a run or a pass first, then Play shows it moving.');return}
+  var from=TB.i===TB.play.steps.length-1&&!tbMoves(tbStep())?0:TB.i,X=tbLine(from),t=0,last=performance.now();TB.sel=null;TB.anim={f:tbAt(X,0)};TB.i=from;$('#tbPlay').textContent='■ Stop';tbUI();
+  (function tk(){if(!TB.anim)return;var nw=performance.now();t=tbTick(X,t,Math.min(100,nw-last));last=nw;if(t>=X.T){tbStop();tbUI();return}var f=tbAt(X,t);TB.anim.f=f;if(f.i!==TB.i){TB.i=f.i;tbUI()}else tbDraw();TB.anim.raf=requestAnimationFrame(tk)})()}
+/* ---- pointer: moving, drawing, erasing ---- */
+function tbPos(e){var r=tbc.getBoundingClientRect(),q=tbM.from((e.clientX-r.left)*tbM.dp,(e.clientY-r.top)*tbM.dp);return[Math.max(-2,Math.min(147,q[0])),Math.max(-2,Math.min(90,q[1]))]}
+function tbHit(q){var D=tbStep().d,m=Math.max(2.2,12*tbM.dp/tbM.k),seg=function(a,b){var l=Math.pow(tbD(a,b),2),t=l?Math.max(0,Math.min(1,((q[0]-a[0])*(b[0]-a[0])+(q[1]-a[1])*(b[1]-a[1]))/l)):0;return tbD(q,[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])])};
+  for(var i=D.length-1;i>=0;i--){var d=D[i];if(d.k==='text'&&Math.abs(q[0]-d.a[0])<(tbM.port?3:6)+1&&Math.abs(q[1]-d.a[1])<(tbM.port?6:3)+1)return i;if(d.k==='pass'&&seg(d.a,d.b)<m)return i;if(d.k==='run')for(var j=1;j<d.pts.length;j++)if(seg(d.pts[j-1],d.pts[j])<m)return i}
+  for(i=D.length-1;i>=0;i--){d=D[i];if(d.k==='zone'&&q[0]>=Math.min(d.a[0],d.b[0])&&q[0]<=Math.max(d.a[0],d.b[0])&&q[1]>=Math.min(d.a[1],d.b[1])&&q[1]<=Math.max(d.a[1],d.b[1]))return i}return -1}
+function tbMoveTo(k,q){var P=TB.play,o=tbStep().p[k].slice(),i=TB.i;if(k==='b'){tbStep().p.b=q;TB.hot=tbClosest(tbStep().p,q);tbStep().d.forEach(function(d){if(d.k==='pass'&&d.who==='b')d.a=q.slice()});return}q=[Math.round(q[0]*10)/10,Math.round(q[1]*10)/10];
+  /* later steps where the player hadn't moved follow along */
+  for(var j=i;j<P.steps.length;j++){var s=P.steps[j];if(!s.p[k]||j>i&&tbD(s.p[k],o)>.05)break;s.p[k]=q.slice();s.d.forEach(function(d){if(d.k==='run'&&d.who===k)d.pts[0]=q.slice();if(d.k==='pass'&&d.who===k)d.a=q.slice();if(d.k==='pass'&&d.to===k&&!d.lead)d.b=q.slice()});tbHold(s)}}
+/* let go of the ball: the closest player has it, here and in later steps until a pass or a change of hands */
+function tbGive(){var S=TB.play.steps,h0=tbStep().h,h=tbClosest(tbStep().p,tbStep().p.b);TB.hot=null;if(!h)return;for(var j=TB.i;j<S.length;j++){if(j>TB.i&&(S[j].h!==h0||!S[j].p[h]))break;tbHold(S[j],h);if(tbEndH(S[j],S[j].p)!==h)break}}
+tbc.addEventListener('pointerdown',function(e){if(e.button||TB.rec||TB.drag||!tbM)return;if(tbEl.classList.contains('pres')){tbPlay();return}if(TB.anim){tbStop();tbUI();return}if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  e.preventDefault();try{tbc.setPointerCapture(e.pointerId)}catch(x){}var q=tbPos(e),s=tbStep(),reach=Math.max(3.4,20*tbM.dp/tbM.k),t=TB.tool;
+  if(t==='move'){var k=tbNear(q,s.p,reach);TB.sel=k;if(k)TB.drag={id:e.pointerId,k:k,o:[s.p[k][0]-q[0],s.p[k][1]-q[1]],st:[e.clientX,e.clientY],mv:false};tbUI();return}
+  if(t==='erase'){var h=tbHit(q);if(h>-1){tbMark();s.d.splice(h,1);tbDone()}return}
+  if(t==='text'){askText('Write a label for the pitch','','Add').then(function(v){if(!v)return;tbMark();s.d.push({k:'text',a:q,t:v,c:TB.col});tbDone()});return}
+  TB.sel=null;var w=t==='zone'?null:tbNear(q,s.p,reach,t==='run'),a=w?s.p[w].slice():q;if(t==='pass'&&!w){/* a pass can start where a run ends */s.d.forEach(function(d){var z=d.k==='run'&&d.pts[d.pts.length-1];if(z&&tbD(z,q)<reach)a=z.slice()})}
+  TB.cur=t==='run'?{k:'run',who:w,pts:[a,q],c:TB.col}:{k:t,a:a,b:q,c:TB.col};if(t==='pass'&&w){if(w===s.h&&!s.d.some(function(d){return d.k==='pass'})){w='b';TB.cur.a=s.p.b.slice()}TB.cur.who=w}TB.drag={id:e.pointerId};tbDraw()});
+tbc.addEventListener('pointermove',function(e){var g=TB.drag;if(!g||g.id!==e.pointerId)return;var q=tbPos(e);if(g.k){if(!g.mv){if(Math.hypot(e.clientX-g.st[0],e.clientY-g.st[1])<5)return;g.mv=true;tbMark()}tbMoveTo(g.k,[Math.max(0,Math.min(145,q[0]+g.o[0])),Math.max(0,Math.min(88,q[1]+g.o[1]))]);tbDraw();return}
+  var c=TB.cur;if(!c)return;if(c.k==='run'){var l=c.pts.length;if(tbD(c.pts[l-2],q)>2.4)c.pts.push(q);else c.pts[l-1]=q}else c.b=q;tbDraw()});
+function tbUp(e){var g=TB.drag;if(!g||g.id!==e.pointerId)return;TB.drag=null;if(g.k){if(g.mv){if(g.k==='b')tbGive();tbDone()}else tbUI();return}var c=TB.cur,s=tbStep();TB.cur=null;if(!c)return;
+  var z=c.k==='run'?tbD(c.pts[0],c.pts[c.pts.length-1]):tbD(c.a,c.b);if(e.type==='pointercancel'||z<2.5){tbUI();return}
+  if(c.k==='pass'){var to=tbGoal(c.b)?null:tbNear(c.b,s.p,3.6,true);if(tbGoal(c.b))c.b=[c.b[0]<72?0:145,44];else if(to&&to!==c.who&&!(c.who==='b'&&to===s.h)){c.to=to;c.b=s.p[to].slice()}else{var rr=null;s.d.forEach(function(d){if(d.k==='run'&&d.who&&d.who!=='b'&&tbD(d.pts[d.pts.length-1],c.b)<4)rr=d});if(rr){c.to=rr.who;c.b=rr.pts[rr.pts.length-1].slice();c.lead=1}}}
+  tbMark();if(c.k==='run'){c.pts=c.pts.map(function(q){return[Math.round(q[0]*10)/10,Math.round(q[1]*10)/10]});if(c.who)s.d=s.d.filter(function(d){return!(d.k==='run'&&d.who===c.who)})}s.d.push(c);tbDone()}
+tbc.addEventListener('pointerup',tbUp);tbc.addEventListener('pointercancel',tbUp);
+/* ---- buttons ---- */
+function tbTool(t){TB.tool=t;document.querySelectorAll('#tbTools [data-tb]').forEach(function(b){b.classList.toggle('on',b.dataset.tb===t)});tbc.style.cursor=t==='move'?'grab':'crosshair';if(t!=='move')TB.sel=null;tbUI()}
+document.querySelectorAll('#tbTools [data-tb]').forEach(function(b){b.onclick=function(){tbStop();tbTool(b.dataset.tb)}});
+TBC.forEach(function(c,i){var b=document.createElement('button');b.className='sw'+(i?'':' on');b.style.background=c;b.setAttribute('aria-label','Drawing colour '+(i+1));b.onclick=function(){TB.col=c;document.querySelectorAll('#tbSw .sw').forEach(function(x){x.classList.remove('on')});b.classList.add('on')};$('#tbSw').appendChild(b)});
+$('#tbUndo').onclick=function(){tbSwap(TB.undo,TB.redo)};$('#tbRedo').onclick=function(){tbSwap(TB.redo,TB.undo)};
+$('#tbClr').onclick=function(){if(!tbStep().d.length)return;tbStop();tbMark();tbStep().d=[];tbDone()};
+$('#tbView').onchange=function(){TB.view=this.value;tbDraw()};$('#tbRot').onclick=function(){TB.rot=!tbPort();tbDraw()};
+$('#tbPlay').onclick=tbPlay;$('#tbPrev').onclick=function(){tbGo(TB.i-1)};$('#tbNext').onclick=function(){tbGo(TB.i+1)};
+$('#tbAdd').onclick=function(){tbStop();if(TB.play.steps.length>=12){toast('A play can have up to 12 steps.');return}tbMark();var af=tbAfter(tbStep());TB.play.steps.splice(TB.i+1,0,tbHold({p:af,d:[],n:''},tbEndH(tbStep(),af)));TB.i++;TB.sel=null;tbDone()};
+$('#tbRem').onclick=function(){if(TB.play.steps.length<2)return;tbStop();tbMark();TB.play.steps.splice(TB.i,1);TB.i=Math.max(0,TB.i-1);TB.sel=null;tbDone();toast('Step deleted','Undo',function(){tbSwap(TB.undo,TB.redo)})};
+var tbNote=false;$('#tbN').onfocus=function(){tbStop();tbNote=true};$('#tbN').oninput=function(){if(tbNote){tbMark();tbNote=false;$('#tbUndo').disabled=false}tbStep().n=this.value.slice(0,110);tbKeep();$('#tbCap').textContent=this.value};
+$('#tbNo').onchange=function(){var n=Math.round(+this.value);if(!TB.sel||!(n>=1&&n<=99))return;tbMark();TB.play.no[TB.sel]=n;tbDone()};
+$('#tbDel').onclick=function(){var k=TB.sel;if(!k||k==='b')return;tbMark();TB.play.steps.forEach(function(s){delete s.p[k];s.d=s.d.filter(function(d){return!(d.k==='run'&&d.who===k)});s.d.forEach(function(d){if(d.to===k)delete d.to;if(d.who===k)delete d.who})});delete TB.play.no[k];TB.sel=null;tbDone()};
+function tbAddP(c){var P=TB.play,i=1,n=1,used={},same=function(k){return k[0]===c};Object.keys(P.no).filter(same).forEach(function(k){used[P.no[k]]=1});while(P.no[c+i]!=null)i++;while(used[n])n++;if(n>99)return;tbStop();tbMark();var q=[c==='u'?68:77,8+(Object.keys(P.no).filter(same).length*7)%74];P.no[c+i]=n;P.steps.forEach(function(s){s.p[c+i]=q.slice()});TB.sel=c+i;tbPref[c==='u'?'us':'opp']=true;tbTool('move');tbDone();tbPanel()}
+$('#tbAu').onclick=function(){tbAddP('u')};$('#tbAo').onclick=function(){tbAddP('o')};
+[['#tbSu','us'],['#tbSo','opp'],['#tbSb','ball'],['#tbSn','names']].forEach(function(a){$(a[0]).onchange=function(){tbPref[a[1]]=this.checked;TB.sel=null;lset('mt:boardpref',tbPref);
+  /* hiding the team that has the ball gives it to the closest player still showing */
+  if(!this.checked&&(a[1]==='us'||a[1]==='opp')&&(tbPref.us||tbPref.opp)&&TB.play.steps.some(function(q){return q.h&&q.h!=='g'&&!tbShown(q.h)})){tbStop();tbMark();TB.play.steps.forEach(function(q){if(q.h&&q.h!=='g'&&!tbShown(q.h))tbHold(q,tbClosest(q.p,q.p.b))});tbDone()}else tbUI()}});
+[['#tbCu','cu'],['#tbCo','co']].forEach(function(a){$(a[0]).oninput=function(){tbPref[a[1]]=this.value;lset('mt:boardpref',tbPref);tbDraw()}});
+$('#tbSq').onchange=function(){tbPref.sq=this.value;if(this.value){tbPref.names=true;$('#tbSn').checked=true}lset('mt:boardpref',tbPref);tbDraw()};
+TBT.forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=async function(){if(!(await tbSafe()))return;tbPref.us=tbPref.opp=tbPref.ball=true;tbSetPlay(tbNew(t));tbTool('move')};$('#tbTpl').appendChild(b)});
+$('#tbSave').onclick=async function(){var P=TB.play,nm=await askText(P.id?'This play saves as you go. Change its name?':'Name this play, e.g. Long kickout to the left',P.name,P.id?'Rename':'Save play');if(!nm)return;P.name=nm;delete P.rd;delete P.rk;if(!P.id)P.id='t'+Date.now();if(tbKeep())toast('Saved “'+nm+'”. Changes save as you go.');tbUI();tbPanel()};
+$('#tbMenu').onclick=function(){tbStop();tbPanel();this.textContent=tbEl.classList.toggle('menu')?'Pitch':'Plays'};
+function tbPresent(on){tbStop();tbEl.classList.toggle('pres',on);TB.sel=null;if(on){TB.i=0;try{var f=tbEl.requestFullscreen&&tbEl.requestFullscreen();if(f&&f.catch)f.catch(function(){})}catch(e){}}else if(document.fullscreenElement)try{document.exitFullscreen()}catch(e){}tbUI();setTimeout(tbDraw,250)}
+$('#tbPres').onclick=function(){tbPresent(true)};$('#tbExit').onclick=function(){tbPresent(false)};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&tbEl.classList.contains('pres'))tbPresent(false)});
+/* ---- image and video ---- */
+function tbSheet(h0){var p=tbPort(),len=TB.view==='full'?145:81,a=(len+6.4)/94.4,bw=p?900:Math.round(1600*(len>100?1:.72)),bh=Math.round(p?bw*a:bw/a),top=Math.round(bw*.055)+18,note=TB.play.steps.some(function(s){return s.n})?Math.round(bw*(p?.09:.055)):0;return{p:p,w:bw,h:Math.ceil((bh+top+note)/2)*2,bh:bh,top:top,note:note}}
+function tbPage(c,S,f){c.fillStyle='#0c3320';c.fillRect(0,0,S.w,S.h);var ft='"Barlow Semi Condensed",Barlow,Arial,sans-serif',z=Math.round(S.top*.5);c.textBaseline='middle';c.textAlign='right';c.font='700 '+Math.round(z*.7)+'px '+ft;c.fillStyle='#ffd23f';var r='Mad Stats'+(TB.play.steps.length>1?'  ·  Step '+(f.i+1)+' of '+TB.play.steps.length:''),rw=c.measureText(r).width;c.fillText(r,S.w-20,S.top/2);
+  c.textAlign='left';c.fillStyle='#fff';c.font='700 '+z+'px '+ft;var t=TB.play.name||'Tactics board';while(t.length>3&&c.measureText(t).width>S.w-rw-60)t=t.slice(0,-2)+'…';c.fillText(t,20,S.top/2);
+  tbRender(c,0,S.top,S.w,S.bh,{view:TB.view,port:S.p,dp:S.w/900,P:f.P,D:f.D,a:f.a,cols:tbCols(),names:tbNames(),no:TB.play.no});
+  if(f.n&&S.note){var n=f.n,q=Math.round(S.w*(S.p?.036:.025));c.font='600 '+q+'px '+ft;c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';var W=n.split(' '),L=[''];W.forEach(function(w){var u=(L[L.length-1]+' '+w).trim();if(c.measureText(u).width>S.w-40)L.push(w);else L[L.length-1]=u});L=L.slice(0,2);L.forEach(function(l,i){c.fillText(l,S.w/2,S.h-S.note/2+(i-(L.length-1)/2)*q*1.15)})}}
+function tbFn(x){return((TB.play.name||'Tactics board').replace(/[^\w\- À-ſ]/g,'').trim()||'Tactics board')+x}
+async function tbSend(fn,blob){var co=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches,r=co?await shareOrSave(fn,blob,'Tactics board'):(await saveFile(fn,blob),'saved');if(r!=='cancelled')toast((r==='shared'?'Shared ':'Saved ')+fn)}
+$('#tbImg').onclick=async function(){tbStop();tbUI();try{var S=tbSheet(),c=document.createElement('canvas');c.width=S.w;c.height=S.h;var s=tbStep();tbPage(c.getContext('2d'),S,{i:TB.i,P:s.p,D:s.d,a:1,n:s.n});var b=await new Promise(function(r){c.toBlob(r,'image/png')});await tbSend(tbFn(TB.play.steps.length>1?' step '+(TB.i+1)+'.png':'.png'),b)}catch(e){toast('Couldn’t save the image. Try again.')}};
+$('#tbVid').onclick=async function(){var b=this;if(TB.rec){TB.rec=false;return}tbStop();if(TB.play.steps.length<2&&!tbMoves(tbStep())){toast('Draw a run or a pass, or add a step, then Video saves it moving.');return}
+  var mime=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&['video/mp4;codecs=avc1.42E01F','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0];if(!mime){toast('This browser can’t record video. Chrome or Edge can, or save an image.');return}
+  try{var S=tbSheet(),c=document.createElement('canvas'),X=tbLine(0),g=c.getContext('2d'),ch=[],stopped=false;c.width=S.w;c.height=S.h;tbPage(g,S,tbAt(X,0));TB.rec=true;b.textContent='Stop';
+    var mr=new MediaRecorder(c.captureStream(30),{mimeType:mime,videoBitsPerSecond:6000000}),end=new Promise(function(r){mr.onstop=r});mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};mr.start(250);var t=0,last=performance.now();toast('Making the video, about '+Math.ceil(tbLen(X)/1000)+' seconds. Keep this tab open.',null,null,tbLen(X));
+    await new Promise(function(r){(function tk(){var nw=performance.now();t=tbTick(X,t,nw-last);last=nw;if(!TB.rec){stopped=true;r();return}if(t>=X.T){r();return}tbPage(g,S,tbAt(X,t));requestAnimationFrame(tk)})()});mr.stop();await end;
+    if(!stopped)await tbSend(tbFn(mime.indexOf('mp4')>-1?'.mp4':'.webm'),new Blob(ch,{type:mime.split(';')[0]}))}catch(e){toast('Couldn’t make the video. Try again, or save an image.')}
+  TB.rec=false;b.textContent='Video'};
+/* ---------- ready-made plays ----------
+   g group, n name, u/o starting shapes with changes in U/O, b who has the ball, s steps:
+   n note, r our runs, k decoy runs, e the opposition's runs, m moves with no arrow, p passes (a player or 'goal'), z zones, t labels */
+var TBG=[['ko','Our kickouts'],['op','Their kickouts'],['at','Attacking plays']];
+var TBRD=[
+{g:'ko',n:'Flat four, go short',u:TBKU,o:TBKO,b:'u1',U:{7:[26,10],4:[39,29],2:[39,59],5:[26,78],3:[62,44],6:[64,34],8:[66,55],9:[72,45],11:[77,36],10:[76,55],12:[87,44]},O:{13:[38,19],14:[47,44],15:[37,70],12:[56,38],11:[57,52],10:[70,29],9:[71,50],8:[80,46],5:[84,30],6:[94,44],7:[84,60]},s:[
+ {n:'Four across the arc, everyone else packed in the middle. Three pressing four leaves one free.',z:[[[24,5],[43,83]]],t:[[47,83,'Four v three']]},
+ {n:'The keeper picks the free man. Here their 13 is watching 4, so it goes to 7.',r:{7:[[31,8]]},p:['u7'],m:{o13:[37,14]}},
+ {n:'7 draws the press and gives it to 4 coming around the outside of it.',r:{4:[[48,26],[53,20]]},p:['u4'],m:{o12:[58,31],o14:[48,38]}},
+ {n:'4 carries at them and 11 pulls wide to give him the pass up the line.',r:{4:[[68,16]],11:[[88,26],[97,16]]},p:['u4','u11'],m:{o10:[73,21],o5:[95,24]}}]},
+{g:'ko',n:'Bunch and break',u:TBKU,o:TBKO,b:'u1',U:{3:[45,44],7:[52,46],5:[58,51],6:[58,40],9:[64,35],8:[66,46],10:[64,56],11:[73,40],12:[73,52]},O:{14:[51,36],12:[60,62],11:[66,40.5],10:[62,29],8:[70,60],9:[72,33],5:[81,38],7:[80,57],6:[93,44]},s:[
+ {n:'Everyone gathers in the middle so nobody knows who is going where.',z:[[[48,30],[78,60]]]},
+ {n:'On the signal they burst apart. 5 and 10 are decoys to the right, 9 is the target on the left.',r:{9:[[68,22],[73,12]],7:[[58,28],[60,20]]},k:{5:[[54,68],[50,80]],10:[[70,70],[72,79]]},p:['u9'],m:{o12:[55,74],o8:[73,72],o10:[67,17],o9:[74,24]}},
+ {n:'7 comes off 9’s shoulder at pace for the pop pass.',r:{7:[[72,18],[83,20]]},p:['u7'],m:{o9:[78,26]}},
+ {n:'15 shows for the kick with space in front of goal.',r:{15:[[109,16]]},p:['u15'],m:{o2:[115,18],o5:[88,28]}}]},
+{g:'ko',n:'Overload, go over the top',u:TBKU,o:TBKO,b:'u1',U:{2:[42,53],3:[45,37],5:[44,72],6:[47,60],8:[54,78],9:[55,66],10:[62,80],11:[62,59]},O:{12:[50,83],15:[49,67],11:[54,56],8:[60,71],7:[70,82],9:[69,59],14:[50,46]},s:[
+ {n:'Load the right side. They have to send bodies over with us.',z:[[[41,55],[67,85]]],t:[[63,49,'Crowd this side']]},
+ {n:'5 and 8 come short to drag them in, and the keeper goes over the top to 10.',k:{5:[[40,65]],8:[[47,79]]},r:{10:[[72,73]]},p:['u10'],m:{o12:[44,74],o15:[46,66.5],o7:[67,80],o8:[63,71]}},
+ {n:'11 has a run on his man and takes the lay-off.',r:{11:[[74,65],[85,66]]},p:['u11'],m:{o9:[79,62]}},
+ {n:'If they stay tight on that side, 4 and 7 are free on the left next time.',r:{13:[[110,63]]},p:['u13'],m:{o4:[116,66]},t:[[72,8,'Free next time']]}]},
+{g:'ko',n:'Stretch them, run the middle',u:TBKU,o:TBKO,b:'u1',U:{5:[52,82],7:[52,6],10:[74,82],12:[74,6],2:[40,70],4:[40,18],3:[42,52],6:[63,35],9:[68,63],8:[81,51],11:[86,43]},O:{12:[57,79],10:[57,9],7:[80,79],5:[80,9],15:[46,68],13:[46,20],14:[50,56],11:[68,38],8:[74,61],9:[87,52],6:[93,44]},s:[
+ {n:'Four players hold the sidelines. That pulls their middle wide open.',z:[[[52,40],[78,58]]],t:[[65,49,'Keep this empty']]},
+ {n:'6 and 9 clear out as decoys. 8 runs from deep into the gap for the kick.',k:{6:[[54,32],[47,31]],9:[[84,67]]},r:{8:[[70,48],[62,46]]},p:['u8'],m:{o11:[53,34],o8:[79,64],o9:[69,49]}},
+ {n:'8 lays it off to 3 coming on to it. He is facing their goal.',r:{3:[[54,42],[67,38]]},p:['u3'],m:{o14:[56,46]}},
+ {n:'3 drives on, 11 takes a man away and 14 shows for the kick.',r:{3:[[84,36]],14:[[112,41]]},k:{11:[[98,57]]},p:['u3','u14'],m:{o6:[93,41],o3:[118,42]}}]},
+{g:'ko',n:'Long kick, win the break',u:TBKU,o:TBKO,b:'u1',O:{8:[78,33],9:[80,23]},s:[
+ {n:'Pick the landing spot first. One man goes up for it, the rest set up around it.',z:[[[60,24],[82,48]]],t:[[71,11,'Landing spot']]},
+ {n:'8 attacks the ball. 6 is short, 7 and 12 are on the sides and 11 is behind.',r:{8:[[70,36]],6:[[62,43]],7:[[61,25]],12:[[80,25]],11:[[80,44]]},p:['u8'],m:{o8:[75,37],o9:[73,27],o11:[69,45],o10:[65,18],o5:[87,20],o6:[87,44]}},
+ {n:'If he can’t catch it clean, 8 breaks it down to 6.',r:{6:[[63,36]]},p:['u6'],m:{o11:[68,42]}},
+ {n:'6 gets it away from the crowd first time, out to 7 on the wing.',r:{7:[[70,9],[82,8]]},p:['u7'],m:{o10:[73,14]}}]},
+{g:'op',n:'Zonal press, 11 up',u:tbMir(TBKO),o:tbMir(TBKU),b:'o1',U:{15:[109,15],14:[104,35],13:[104,55],10:[109,74],12:[89,18],11:[89,31],8:[90,53],9:[91,68],7:[78,20],6:[77,43],5:[78,67]},s:[
+ {n:'Three lines, 11 players, each minding a zone. The keeper and full-back line stay home.',z:[[[100,8],[113,80]],[[86,8],[94,80]],[[74,8],[82,80]]]},
+ {n:'Nothing short is on, so he has to kick into our third line. 5 comes on to it.',r:{5:[[81,61]],6:[[79,51]]},p:['u5'],c:'#ff5a5a',m:{o8:[75,58]}},
+ {n:'Look up straight away. They are spread out and 13 is close to goal.',r:{13:[[112,51]]},p:['u13'],m:{o3:[104,46]}},
+ {n:'Shot on before they get back.',p:['goal'],m:{o3:[107,47]}}]},
+{g:'op',n:'Man-to-man press',u:tbMir(TBKO),o:tbMir(TBKU),b:'o1',U:{15:[106.5,19],14:[102,42],13:[106.5,69],12:[93.5,13],11:[88.5,40],10:[93.5,75],8:[77.5,55],9:[77.5,33],7:[61.5,15],6:[63.5,45],5:[61.5,73],2:[24.5,67],3:[18.5,44],4:[24.5,21]},s:[
+ {n:'Everyone picks up a man, on the kickout side of him and an arm’s length away.'},
+ {n:'Stay with your man when they break. No switching unless it’s called.',e:{o2:[[105,8]],o4:[[105,80]],o6:[[92,29]]},r:{15:[[109.5,10]],13:[[109.5,78]],11:[[96,32]]}},
+ {n:'With nobody free he goes long. 8 gets a fist to it and 5 is on the break.',r:{8:[[75,61]],5:[[67,68]]},p:['u8','u5'],c:'#ff5a5a',m:{o8:[70,60]}},
+ {n:'5 plays it inside early to 10 while they are still facing the wrong way.',r:{10:[[98,66]]},p:['u10'],m:{o7:[92,73]}}]},
+{g:'op',n:'Set the trap',u:tbMir(TBKO),o:tbMir(TBKU),b:'o1',U:{15:[107,17],14:[102,39],13:[100,53],10:[91,70],9:[86,60],12:[90,17],11:[89,31],8:[79,52],7:[62,18],6:[64,46],5:[74,73]},s:[
+ {n:'Cover three quarters of the pitch and leave their number 4 looking free.',z:[[[97,60],[113,85]]],t:[[105,57,'Let them have it']]},
+ {n:'He takes the bait and it goes short to the corner.',e:{o4:[[107,76]]},p:['o4']},
+ {n:'Spring it. 13 cuts off the way back, 10 closes down and 9 fills in. The sideline does the rest.',r:{13:[[108,68]],10:[[100,74]],9:[[96,64]]}},
+ {n:'The only pass left is down the line, and 5 reads it.',r:{5:[[86,72]]},p:['u5'],c:'#ff5a5a'},
+ {n:'13 is already inside them. One pass and it’s a shot.',r:{13:[[115,58]]},p:['u13'],m:{o4:[108,71]}},
+ {n:'Tap it over.',p:['goal']}]},
+{g:'op',n:'Drop off and set up',u:tbMir(TBKO),o:tbMir(TBKU),b:'o1',s:[
+ {n:'When we are tired or a man down: let them have the short one.',p:['o3'],c:'#ff5a5a'},
+ {n:'Everyone sprints back. 13, 14 and 15 stay up to keep the 3-up rule.',r:{5:[[26,63]],6:[[27,48]],7:[[26,25]],8:[[38,34]],9:[[39,55]],10:[[39,72]],11:[[34,40]],12:[[39,17]]},m:{u2:[13,68],u3:[12,48],u4:[13,20],u13:[92,62],u14:[88,52],u15:[92,26],o3:[90,44],o6:[70,40],o8:[62,60],o9:[62,28]}},
+ {n:'Hold the line at the arc. Make them go across the pitch, not through it.',e:{o3:[[77,44]]},z:[[[29,12],[43,76]]],m:{o6:[53,44],o9:[48,25],o8:[48,63],o5:[52,8],o7:[52,80],o10:[32,8],o12:[32,80],o11:[43,46],o13:[19,14],o14:[19,40],o15:[19,74],o2:[99,20],o4:[99,68]}},
+ {n:'When it goes in to the middle, 11 and 6 step out together to tackle him.',p:['o6'],c:'#ff5a5a',r:{11:[[47,38]],6:[[46,51.5]]},m:{o11:[37,49]}}]},
+{g:'at',n:'Loop for a two-pointer',u:TBAU,o:TBAO,b:'u6',s:[
+ {n:'6 carries it at his man. 8 and 11 clear out so there’s room beside him.',r:{6:[[98,36]]},k:{11:[[112,60]],8:[[101,70]]},m:{o11:[115,55],o9:[107,62],o12:[108,75]}},
+ {n:'9 loops around behind 6 and takes the hand pass. His marker gets caught behind 6.',r:{9:[[92,29],[92,40],[102,47]]},p:['u9'],m:{o8:[106,37]}},
+ {n:'9 is outside the arc with time to kick. Two points.',p:['goal'],m:{o8:[108,42]},t:[[90,53,'Outside the arc']]}]},
+{g:'at',n:'Stretch and wing-back raid',u:TBAU,o:TBAO,b:'u6',U:{7:[84,12],15:[128,31],10:[110,81],13:[122,73]},O:{2:[133,28],4:[129,71],3:[133,46]},s:[
+ {n:'10 and 13 hold their width on the far side. 12 comes inside and brings his man.',r:{9:[[95,27]]},k:{12:[[119,22],[123,34]]},p:['u9'],m:{o10:[114,30],o5:[118,21]}},
+ {n:'The wing is empty. 7 comes from deep at full pace and 9 plays him in.',r:{7:[[100,9],[116,11]]},p:['u7'],z:[[[98,3],[126,16]]],m:{o5:[120,17]}},
+ {n:'7 keeps going at the goal. If a defender comes, 15 is free.',r:{7:[[128,20]]},m:{o2:[134,22],o5:[121,15]}},
+ {n:'Take the point, or pop it to 15 for the goal.',p:['goal']}]},
+{g:'at',n:'Back-door cut',u:TBAU,o:TBAO,b:'u6',U:{14:[128,58],15:[124,28],13:[122,74]},O:{2:[129,24],3:[133,52],4:[129,70],5:[118,13]},s:[
+ {n:'15 comes out looking for the ball and his man follows him.',r:{11:[[98,42]]},k:{15:[[113,26]]},p:['u11'],m:{o2:[118,24],o11:[108,45]}},
+ {n:'He plants and goes the other way. 11 floats it in behind.',r:{15:[[115,33],[124,34],[132,32]]},p:['u15'],m:{o2:[124,28],o3:[133,47]}},
+ {n:'One on one with the keeper. Go for goal, or fist it over if he comes.',p:['goal'],m:{o1:[139,41]}}]},
+{g:'at',n:'Target man and runner',u:TBAU,o:TBAO,b:'u6',U:{13:[124,75],15:[124,13],14:[129,43]},O:{4:[129,71],2:[129,17],3:[134,44],5:[118,20]},s:[
+ {n:'13 and 15 go wide so 14 has the middle to himself. He wins it out in front.',r:{14:[[122,50]],8:[[108,63]]},p:['u14'],m:{o3:[127,47]}},
+ {n:'8 never stops running. 14 pops it to him as he goes past.',r:{8:[[117,57],[128,57]]},p:['u8'],m:{o9:[114,56]}},
+ {n:'8 is through. Goal if it’s on, point if it isn’t.',p:['goal'],m:{o1:[140,48],o3:[130,51]}}]},
+{g:'at',n:'Draw them in, kick it out',u:TBAU,o:TBAO,b:'u6',s:[
+ {n:'Get it to 9 on the left while 11 clears out of the middle.',r:{9:[[102,27]]},k:{11:[[112,58]]},p:['u9']},
+ {n:'9 drives inside the arc. Three of them have to come to him.',r:{9:[[113,29]],8:[[97,56]]},m:{o8:[108,33],o5:[118,25],o6:[119,34],o11:[111,43],o9:[106,48]}},
+ {n:'8 is on his own outside the arc and 9 kicks it back out.',r:{8:[[102,53]]},p:['u8'],m:{o9:[109,50]}},
+ {n:'Set and kick for two.',p:['goal'],t:[[88,60,'Outside the arc']]}]},
+{g:'at',n:'Switch the play',u:TBAU,o:TBAO,b:'u9',O:{9:[106,50],11:[112,43],6:[119,34],7:[118,55],12:[106,65],8:[107,28],5:[119,18],10:[106,13]},s:[
+ {n:'They have shifted over to the ball. Move it across quickly, two passes, no solos.',r:{8:[[99,67]]},p:['u6','u8']},
+ {n:'10 takes his man to the end line and 5 comes on the outside.',k:{10:[[124,81],[131,79]]},r:{5:[[109,79]]},p:['u5'],m:{o12:[105,71],o4:[133,74]}},
+ {n:'5 cuts in behind them before they can slide across.',r:{5:[[120,71]]},m:{o7:[119,62],o12:[112,73]}},
+ {n:'An easy point on the run.',p:['goal']}]},
+{g:'at',n:'Win it and break',u:tbMir(TBAO),o:tbMir(TBAU),b:'u6',U:{14:[88,50]},s:[
+ {n:'6 has just won it. 9 is gone the second it turns over, and 13 and 15 go wide.',r:{9:[[50,34],[60,32]],15:[[102,12]],13:[[102,77]]},p:['u9'],m:{o1:[126,44],o2:[107,18],o4:[107,71],o6:[55,40]}},
+ {n:'Kick it early to 14 coming towards the ball. 10 and 12 support.',r:{14:[[83,40]],10:[[64,66]],12:[[64,16]]},p:['u14'],m:{o3:[90,42],o1:[138,44]}},
+ {n:'14 pops it to 9 going past at full speed.',r:{9:[[88,29],[102,35]]},p:['u9'],m:{o2:[109,21]}},
+ {n:'Two on one. 9 draws the last defender and slips it to 15.',r:{9:[[116,37]],15:[[118,18],[129,29]]},p:['u15'],m:{o2:[121,33],o1:[140,41]}},
+ {n:'15 finishes.',p:['goal']}]}
+];
+/* a real example for each ready-made play: YouTube id, start in seconds, what to watch for */
+var TBCL={'Flat four, go short':['26yH8pGZW8g',704,'GAA+: Cork going short and quick to beat Kerry’s press. Watch how fast the second pass comes.'],
+'Bunch and break':['QcoXVYP2fwA',22,'Conán Doherty explains the bunch and break on a board, then how Kerry changed it to beat Mayo.'],
+'Overload, go over the top':['t0sDO8SFPg8',32,'iGaelicCoach: Dublin put five players in one area against Donegal’s four and kick to it.'],
+'Stretch them, run the middle':['t0sDO8SFPg8',126,'iGaelicCoach: eight players spread right across the pitch so the keeper has one-on-ones everywhere.'],
+'Long kick, win the break':['t0sDO8SFPg8',79,'iGaelicCoach: Donegal kick long into a box and flood the breaking ball.'],
+'Zonal press, 11 up':['26yH8pGZW8g',90,'GAA+: Galway press in a line across the 45. Watch the gap Roscommon find when the line is too wide.'],
+'Man-to-man press':['26yH8pGZW8g',846,'GAA+: Kerry push seven up and mark every short option after being caught twice.'],
+'Set the trap':['26yH8pGZW8g',1640,'GAA+: Laois let Wicklow go short, then use the sideline to trap them.'],
+'Drop off and set up':['pBVc1vkkXo0',0,'Conán Doherty explains on a board why teams get extra bodies back, and what it costs them.'],
+'Loop for a two-pointer':['NrkbfYE17dc',246,'RTÉ, 2025 final: David Clifford comes around on the loop and kicks a two-pointer.'],
+'Stretch and wing-back raid':['NrkbfYE17dc',137,'RTÉ, 2025 final: Gavin White attacks from deep and kicks the point himself.'],
+'Back-door cut':['NrkbfYE17dc',617,'RTÉ, 2025 final: Paudie Clifford finds David cutting in behind his man.'],
+'Target man and runner':['NrkbfYE17dc',671,'RTÉ, 2025 final: Seán O’Brien links it inside and Paudie Clifford comes off him for the point.'],
+'Draw them in, kick it out':['NrkbfYE17dc',510,'RTÉ, 2025 final: Kerry go in, bring it back out and Dylan Geaney scores. This one is a single point.'],
+'Switch the play':['NrkbfYE17dc',194,'RTÉ, 2025 final: Kerry move it from one side to the other until the shot opens up.'],
+'Win it and break':['NrkbfYE17dc',764,'RTÉ, 2025 final: Donegal win a Kerry kickout and go straight up the pitch to score.']};
+function tbDefClip(k){var c=TBCL[k];return c?{u:'https://www.youtube.com/watch?v='+c[0]+(c[1]?'&t='+c[1]+'s':''),n:c[2]}:undefined}
+function tbReady(R){var P=tbNew(['',R.u,R.o,[0,0]]),s0=P.steps[0],X;['U','O'].forEach(function(t){var q=R[t]||{};Object.keys(q).forEach(function(n){s0.p[t.toLowerCase()+n]=q[n].slice()})});P.name=R.n;P.rd=1;P.rk=R.n;var cm=lget('mt:rdclips',{})||{},ck=R.n in cm?tbClipOk(cm[R.n]):tbDefClip(R.n);if(ck)P.clip=ck;P.steps=[];X=tbHold({p:s0.p,d:[],n:''},R.b);
+  R.s.forEach(function(q){var s=X;s.n=q.n;(q.z||[]).forEach(function(z){s.d.push({k:'zone',a:z[0],b:z[1],c:'#ffd23f'})});(q.t||[]).forEach(function(t){s.d.push({k:'text',a:[t[0],t[1]],t:t[2],c:'#ffd23f'})});
+    [['r','u','#ffd23f'],['k','u','#5ad1ff'],['e','','#ff5a5a']].forEach(function(g){var o=q[g[0]]||{};Object.keys(o).forEach(function(n){var w=g[1]+n;s.d.push({k:'run',who:w,pts:[s.p[w].slice()].concat(o[n]),c:g[2]})})});
+    var end=function(w){var r=s.d.filter(function(d){return d.k==='run'&&d.who===w})[0];return r?r.pts[r.pts.length-1]:s.p[w]},from=s.p.b,who='b';
+    (q.p||[]).forEach(function(t){if(who===('b')&&t===s.h){/* he carries it before passing */from=tbOff(t,end(t));who=t;return}
+      var g=t==='goal',b=g?[145,44]:end(t);s.d.push({k:'pass',who:who,to:g?undefined:t,lead:!g&&b!==s.p[t]?1:undefined,a:from.slice(),b:b.slice(),c:q.c||'#ffffff'});from=g?b:tbOff(t,b);who=t});
+    P.steps.push(s);var af=tbAfter(s),h=tbEndH(s,af);Object.keys(q.m||{}).forEach(function(k){af[k]=q.m[k].slice()});X=tbHold({p:af,d:[],n:''},h)});
+  /* a last step only when something is left to see after the final move */
+  return P}
+function tbReadyList(){var b=$('#tbRd');TBG.forEach(function(g,i){var d=document.createElement('details');d.className='tbg';d.open=!i&&innerWidth>900;var m=document.createElement('summary'),L=TBRD.filter(function(r){return r.g===g[0]});m.textContent=g[1]+' ('+L.length+')';d.appendChild(m);
+    L.forEach(function(r){var x=document.createElement('button');x.textContent=r.n;x.onclick=async function(){if(!(await tbSafe()))return;tbPref.us=tbPref.opp=tbPref.ball=true;TB.view='full';$('#tbView').value='full';tbSetPlay(tbReady(r));tbTool('move');clearTimeout(TB.auto);TB.auto=setTimeout(function(){if(!tbEl.hidden&&!TB.anim&&TB.play.rd)tbPlay()},500)};d.appendChild(x)});b.appendChild(d)})}
+tbReadyList();
+if(location.protocol==='file:')window.__tb={rd:TBRD,make:tbReady,after:tbAfter,endH:tbEndH,sw:tbSwapTxt};
+/* ---- flip: the same play on the other wing, done by the players from that side ---- */
+var TBSW={2:4,4:2,5:7,7:5,10:12,12:10,13:15,15:13};
+function tbSwapTxt(t){return t.replace(/\b(\d+)\b/g,function(m,n,i){var a=t.slice(0,i),b=t.slice(i+m.length);return TBSW[n]&&!/^\s*(v|-|min|m\b|sec|yard)/i.test(b)&&!/(\bv|-)\s*$/i.test(a)?String(TBSW[n]):m}).replace(/\b(left|right)\b(?!\s+(away|now))/gi,function(m,g,z,i,all){if(!/\b(the|his|her|their|our|your|to|go|goes|going|move|moves|from|on)\s+$/i.test(all.slice(0,i))&&!/^\s+(wing|side|corner|half)/i.test(all.slice(i+m.length)))return m;var r=m.toLowerCase()==='left'?'right':'left';return m[0]===m[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r})}
+function tbFlip(){tbStop();var P=TB.play,rd=P.rd,f=function(q){return[q[0],Math.round((88-q[1])*10)/10]};tbMark();if(rd)P.rd=rd;Object.keys(P.no).forEach(function(k){P.no[k]=TBSW[P.no[k]]||P.no[k]});
+  P.steps.forEach(function(s){Object.keys(s.p).forEach(function(k){s.p[k]=f(s.p[k])});s.d.forEach(function(d){if(d.pts)d.pts=d.pts.map(f);if(d.a)d.a=f(d.a);if(d.b)d.b=f(d.b);if(d.t)d.t=tbSwapTxt(d.t)});s.n=tbSwapTxt(s.n)});
+  if(P.name)P.name=/ \(flipped\)$/.test(P.name)?P.name.replace(/ \(flipped\)$/,''):P.name.slice(0,34)+' (flipped)';TB.sel=null;tbDone();tbPanel()}
+$('#tbFlip').onclick=tbFlip;
+/* ---- a real clip beside each play: a link, or a video file kept in this browser ---- */
+function tbUrl(u){try{var x=new URL(u);return/^https?:$/.test(x.protocol)?x.href.slice(0,500):null}catch(e){return null}}
+function tbClipOk(c){if(!c||typeof c!=='object')return undefined;if(typeof c.f==='string')return{f:c.f.slice(0,40),n:String(c.n||'').slice(0,80)};var u=typeof c.u==='string'&&tbUrl(c.u);return u?(c.n?{u:u,n:String(c.n).slice(0,160)}:{u:u}):undefined}
+function tbDb(){return new Promise(function(res,rej){var r=indexedDB.open('madstats-clips',1);r.onupgradeneeded=function(){r.result.createObjectStore('v')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+async function tbDbDo(md,fn){var d=await tbDb();try{return await new Promise(function(res,rej){var t=d.transaction('v',md),q=fn(t.objectStore('v'));t.oncomplete=function(){res(q.result)};t.onerror=t.onabort=function(){rej(t.error)}})}finally{d.close()}}
+/* YouTube plays inside the hosted site; elsewhere a link opens it */
+function tbEmbed(u){if(!/\.github\.io$/.test(location.hostname))return null;var x=new URL(u),h=x.hostname.replace(/^(www|m)\./,''),id=h==='youtu.be'?x.pathname.slice(1):h==='youtube.com'?(x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)||[])[1]):null;if(!id||!/^[\w-]{6,20}$/.test(id))return null;
+  var t=x.searchParams.get('t')||x.searchParams.get('start')||'',m=t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/),s=m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0;return'https://www.youtube-nocookie.com/embed/'+id+'?rel=0'+(s?'&start='+s:'')}
+var tbkUrl=null;
+/* a clip on a ready-made play stays with it, so it's there every time that play is opened */
+function tbClipSet(c){var P=TB.play;if(c)P.clip=c;else delete P.clip;if(P.rk){var m=lget('mt:rdclips',{})||{};m[P.rk]=c||0;lset('mt:rdclips',m)}tbKeep();tbUI()}
+async function tbClipShow(edit){var c=TB.play.clip,v=$('#tbkV'),st=$('#tbkS');v.innerHTML='';if(tbkUrl){URL.revokeObjectURL(tbkUrl);tbkUrl=null}st.textContent='';$('#tbkH').textContent=TB.play.name?'Match clip: '+TB.play.name:'Match clip';$('#tbkE').hidden=!!c&&!edit;$('#tbkC').hidden=!c||edit;$('#tbkD').hidden=!c;$('#tbkU').value=edit&&c&&c.u?c.u:'';$('#tbk').hidden=false;
+  if(!c||edit)return;if(c.u){var em=tbEmbed(c.u);if(em){var f=document.createElement('iframe');f.src=em;f.title='Match clip';f.allow='fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';v.appendChild(f)}var a=document.createElement('a');a.href=c.u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=em?'Open in a new tab':'▶ Watch the clip on '+new URL(c.u).hostname.replace(/^www\./,'');v.appendChild(a);st.textContent=c.n||'';return}
+  try{var b=await tbDbDo('readonly',function(o){return o.get(c.f)});if($('#tbk').hidden||TB.play.clip!==c)return;if(!b)throw 0;tbkUrl=URL.createObjectURL(b);var w=document.createElement('video');w.controls=true;w.playsInline=true;w.loop=true;w.src=tbkUrl;w.onerror=function(){st.textContent='This browser can’t play that file. An MP4 works best.'};v.appendChild(w);st.textContent=c.n}
+  catch(e){st.textContent='The video for this clip isn’t on this device. Tap Change clip to add it here.'}}
+function tbClipHide(){$('#tbk').hidden=true;$('#tbkV').innerHTML='';if(tbkUrl){URL.revokeObjectURL(tbkUrl);tbkUrl=null}}
+$('#tbClip').onclick=function(){tbStop();tbUI();tbClipShow(false)};$('#tbkX').onclick=tbClipHide;$('#tbk').onclick=function(e){if(e.target===this)tbClipHide()};$('#tbkC').onclick=function(){tbClipShow(true)};
+$('#tbkL').onclick=function(){var t=$('#tbkU').value.trim(),u=tbUrl(/^[a-z]+:/i.test(t)?t:'https://'+t);if(!t||!u||!/\./.test(new URL(u).hostname)){$('#tbkS').textContent='That doesn’t look like a link. Copy it from the video’s Share button.';return}tbClipSet({u:u});tbClipShow(false)};
+$('#tbkF').onclick=function(){$('#tbkI').click()};
+$('#tbkI').onchange=async function(){var f=this.files[0];this.value='';if(!f)return;if(f.size>250*1048576){$('#tbkS').textContent='That file is over 250 MB. Cut it down to just the clip first, using Clips in Mad Stats.';return}$('#tbkS').textContent='Saving the clip…';var id='c'+Date.now();
+  try{await tbDbDo('readwrite',function(o){return o.put(f,id)});tbClipSet({f:id,n:f.name});tbClipShow(false);tbClipTidy()}catch(e){$('#tbkS').textContent='Couldn’t save that video on this device. There may not be enough space, so try a shorter clip or a link.'}};
+$('#tbkD').onclick=function(){tbClipSet(null);tbClipHide();toast('Clip removed');tbClipTidy()};
+/* drop stored videos that no play uses any more */
+async function tbClipTidy(){try{var use={},m=lget('mt:rdclips',{})||{};tbPlays().concat([TB.play]).forEach(function(p){if(p&&p.clip&&p.clip.f)use[p.clip.f]=1});Object.keys(m).forEach(function(k){if(m[k]&&m[k].f)use[m[k].f]=1});var K=await tbDbDo('readonly',function(o){return o.getAllKeys()});for(var i=0;i<K.length;i++)if(!use[K[i]])await tbDbDo('readwrite',function(o){return o.delete(K[i])})}catch(e){}}
+/* ---- open and close ---- */
+function openBoard(){if(!folderById(tbPref.sq)){var f=folders().filter(function(x){return Array.isArray(x.squad)&&x.squad.length})[0];tbPref.sq=f?f.id:''}tbEl.hidden=false;document.documentElement.classList.add('tbopen');if(!TB.play)TB.play=tbClean(lget('mt:board',null))||tbNew(TBT[0]);TB.i=Math.min(TB.i,TB.play.steps.length-1);tbPanel();tbTool('move')}
+function closeBoard(){TB.rec=false;tbStop();if(tbEl.classList.contains('pres'))tbPresent(false);tbEl.classList.remove('menu');$('#tbMenu').textContent='Plays';tbEl.hidden=true;document.documentElement.classList.remove('tbopen')}
+$('#hmTac').onclick=openBoard;$('#tbBack').onclick=closeBoard;
+if(window.ResizeObserver)new ResizeObserver(function(){tbDraw()}).observe($('#tbW'));else window.addEventListener('resize',tbDraw);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){tbDraw()});
+/* keys belong to the board while it's open, so they never tag events behind it */
+document.addEventListener('keydown',function(e){if(tbEl.hidden||!$('#cf').hidden)return;e.stopPropagation();if(!$('#tbk').hidden){if(e.key==='Escape')tbClipHide();return}var t=e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;var k=e.key,z=(e.ctrlKey||e.metaKey)&&k.toLowerCase();
+  if(z==='z'){e.preventDefault();$(e.shiftKey?'#tbRedo':'#tbUndo').click()}else if(z==='y'){e.preventDefault();$('#tbRedo').click()}else if(z)return;
+  else if(k===' '){e.preventDefault();tbPlay()}else if(k==='Escape'){if(tbEl.classList.contains('pres'))tbPresent(false);else{TB.sel=null;tbUI()}}
+  else if((k==='Delete'||k==='Backspace')&&TB.sel)$('#tbDel').click();
+  else if(TB.sel&&TB.sel!=='b'&&/^Arrow/.test(k)&&!TB.anim){e.preventDefault();var q=tbStep().p[TB.sel],m=tbM.port?{ArrowUp:[1,0],ArrowDown:[-1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k]:{ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[k];tbMark();tbMoveTo(TB.sel,[Math.max(0,Math.min(145,q[0]+m[0])),Math.max(0,Math.min(88,q[1]+m[1]))]);tbDone()}
+  else if(k==='ArrowLeft')tbGo(TB.i-1);else if(k==='ArrowRight')tbGo(TB.i+1)},true);
+var APPV='2026-12-24-7';try{$('#appVer').textContent=APPV}catch(e){}
 /* ---------- installable app + offline (only on the hosted site) ---------- */
 (function(){if(!('serviceWorker' in navigator)||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
   fetch('manifest.json').then(function(r){if(!r.ok)return;
