@@ -3011,7 +3011,14 @@ function tbMap(W,H,view,port){var x0=view==='opp'?64:0,x1=view==='own'?81:145,m=
   return{k:k,x0:x0,x1:x1,ox:ox,oy:oy,w:w,h:h,port:port,to:port?function(q){return[ox+q[1]*k,oy+(x1-q[0])*k]}:function(q){return[ox+(q[0]-x0)*k,oy+q[1]*k]},
     from:port?function(a,b){return[x1-(b-oy)/k,(a-ox)/k]}:function(a,b){return[x0+(a-ox)/k,(b-oy)/k]}}}
 function tbNames(){var f=folderById(tbPref.sq),m={};if(f&&Array.isArray(f.squad))f.squad.forEach(function(p){if(p.num)m[p.num]=p.name});return m}
-function tbCols(){var l=null;try{l=localStorage.getItem('mt:lastcol')}catch(e){}return{us:hexOk(tbPref.cu)?tbPref.cu:hexOk(l)?l:TDEF.us,opp:hexOk(tbPref.co)?tbPref.co:'#1e5bc6'}}
+/* how different two colours look, 0 to about 1 (OKLab distance) */
+function colGap(a,b){function lab(h){var v=[1,3,5].map(function(i){var x=parseInt(h.substr(i,2),16)/255;return x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)}),
+  l=Math.cbrt(.4122*v[0]+.5363*v[1]+.0515*v[2]),m=Math.cbrt(.2119*v[0]+.6807*v[1]+.1074*v[2]),s=Math.cbrt(.0883*v[0]+.2817*v[1]+.63*v[2]);
+  return[.2105*l+.7936*m-.0041*s,1.978*l-2.4286*m+.4506*s,.0259*l+.7828*m-.8087*s]}
+  var p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])}
+/* the opposition's colour, swapped for one that stands out if it's too close to ours */
+function tbOpp(us,co){if(hexOk(co)&&colGap(us,co)>=.2)return co;return['#1e5bc6','#c8102e','#ffd23f'].filter(function(c){return colGap(us,c)>=.3})[0]||'#ffd23f'}
+function tbCols(){var l=null;try{l=localStorage.getItem('mt:lastcol')}catch(e){}var us=hexOk(tbPref.cu)?tbPref.cu:hexOk(l)?l:TDEF.us;return{us:us,opp:tbOpp(us,tbPref.co)}}
 function tbR(M,dp){return Math.max(2.25*M.k,Math.min(12*dp,3.1*M.k))}
 function tbArrow(c,L,A,col){var a=L[L.length-2],b=L[L.length-1],i=L.length-2;while(i>0&&Math.hypot(b[0]-a[0],b[1]-a[1])<A)a=L[--i];var an=Math.atan2(b[1]-a[1],b[0]-a[0]);c.setLineDash([]);c.fillStyle=col;c.beginPath();c.moveTo(b[0]+Math.cos(an)*A*.35,b[1]+Math.sin(an)*A*.35);c.lineTo(b[0]-A*Math.cos(an-.5),b[1]-A*Math.sin(an-.5));c.lineTo(b[0]-A*Math.cos(an+.5),b[1]-A*Math.sin(an+.5));c.closePath();c.fill()}
 function tbPath(c,L){c.beginPath();c.moveTo(L[0][0],L[0][1]);for(var i=1;i<L.length-1;i++)c.quadraticCurveTo(L[i][0],L[i][1],(L[i][0]+L[i+1][0])/2,(L[i][1]+L[i+1][1])/2);c.lineTo(L[L.length-1][0],L[L.length-1][1])}
@@ -3100,7 +3107,8 @@ $('#tbAu').onclick=function(){tbAddP('u')};$('#tbAo').onclick=function(){tbAddP(
 [['#tbSu','us'],['#tbSo','opp'],['#tbSb','ball'],['#tbSn','names']].forEach(function(a){$(a[0]).onchange=function(){tbPref[a[1]]=this.checked;TB.sel=null;lset('mt:boardpref',tbPref);
   /* hiding the team that has the ball gives it to the closest player still showing */
   if(!this.checked&&(a[1]==='us'||a[1]==='opp')&&(tbPref.us||tbPref.opp)&&TB.play.steps.some(function(q){return q.h&&q.h!=='g'&&!tbShown(q.h)})){tbStop();tbMark();TB.play.steps.forEach(function(q){if(q.h&&q.h!=='g'&&!tbShown(q.h))tbHold(q,tbClosest(q.p,q.p.b))});tbDone()}else tbUI()}});
-[['#tbCu','cu'],['#tbCo','co']].forEach(function(a){$(a[0]).oninput=function(){tbPref[a[1]]=this.value;lset('mt:boardpref',tbPref);tbDraw()}});
+[['#tbCu','cu'],['#tbCo','co']].forEach(function(a){$(a[0]).oninput=function(){tbPref[a[1]]=this.value;lset('mt:boardpref',tbPref);if(a[1]==='cu')$('#tbCo').value=tbCols().opp;tbDraw()};
+  $(a[0]).onchange=function(){$('#tbCo').value=tbCols().opp}});
 $('#tbSq').onchange=function(){tbPref.sq=this.value;if(this.value){tbPref.names=true;$('#tbSn').checked=true}lset('mt:boardpref',tbPref);tbDraw()};
 TBT.forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.onclick=function(){tbSafe();clearTimeout(TB.auto);tbPref.us=tbPref.opp=tbPref.ball=true;tbSetPlay(tbNew(t));tbTool('move')};$('#tbTpl').appendChild(b)});
 $('#tbSave').onclick=async function(){var P=TB.play,nm=await askText(P.id?'This play saves as you go. Change its name?':'Name this play, e.g. Long kickout to the left',P.name,P.id?'Rename':'Save play');if(!nm)return;P.name=nm;delete P.rd;delete P.rk;if(!P.id)P.id='t'+Date.now();if(tbKeep())toast('Saved “'+nm+'”. Changes save as you go.');tbUI();tbPanel()};
@@ -3285,7 +3293,7 @@ document.addEventListener('keydown',function(e){if(tbEl.hidden||!$('#cf').hidden
   else if((k==='Delete'||k==='Backspace')&&TB.sel)$('#tbDel').click();
   else if(TB.sel&&TB.sel!=='b'&&/^Arrow/.test(k)&&!TB.anim){e.preventDefault();var q=tbStep().p[TB.sel],m=tbM.port?{ArrowUp:[1,0],ArrowDown:[-1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k]:{ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[k];tbMark();tbMoveTo(TB.sel,[Math.max(0,Math.min(145,q[0]+m[0])),Math.max(0,Math.min(88,q[1]+m[1]))]);tbDone()}
   else if(k==='ArrowLeft')tbGo(TB.i-1);else if(k==='ArrowRight')tbGo(TB.i+1)},true);
-var APPV='2026-12-24-8';try{$('#appVer').textContent=APPV}catch(e){}
+var APPV='2026-12-25-1';try{$('#appVer').textContent=APPV}catch(e){}
 /* ---------- installable app + offline (only on the hosted site) ---------- */
 (function(){if(!('serviceWorker' in navigator)||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
   fetch('manifest.json').then(function(r){if(!r.ok)return;
